@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafetería Online</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f9f6f2}
+header{background:#6f4e37;color:white;padding:1em;text-align:center}
+nav{background:#362513;display:flex;justify-content:center;padding:.5em 0;flex-wrap:wrap}
+nav button{background:#6f4e37;color:white;border:none;padding:.8em 1.5em;cursor:pointer;font-size:1em;margin:.2em;border-radius:3px}
+nav button.active,nav button:hover{background:#a97458}
+main{max-width:1200px;margin:1em auto;padding:0 1em}
+section{margin-bottom:2em}
+h2{border-bottom:2px solid #6f4e37;padding-bottom:.3em}
+.productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1em}
+.producto{background:white;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1);padding:1em;display:flex;flex-direction:column}
+.foto{position:relative;height:150px;border-radius:6px;overflow:hidden;background:#efe6dd;display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:.8em}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.producto h3{margin:.3em 0}
+.producto p{font-size:.9em;flex-grow:1}
+.precio{font-weight:bold;margin:.6em 0;color:#6f4e37}
+.producto button{background:#6f4e37;color:white;border:none;padding:.5em;border-radius:3px;cursor:pointer}
+.producto button:hover{background:#a97458}
+#carrito{position:fixed;right:0;top:4em;width:320px;max-height:80vh;overflow-y:auto;background:white;box-shadow:-2px 2px 8px rgba(0,0,0,.2);padding:1em;border-radius:6px 0 0 6px;display:none;flex-direction:column;z-index:100}
+#carrito.active{display:flex}
+#carrito ul{list-style:none;padding:0;margin:0 0 1em 0}
+#carrito ul li{display:flex;justify-content:space-between;padding:.5em 0;border-bottom:1px solid #ddd;gap:.5em}
+#carrito ul li button{background:none;border:none;color:red;cursor:pointer;font-weight:bold}
+#carrito .total{font-weight:bold;text-align:right;color:#6f4e37;margin-bottom:1em}
+#cerrarCarrito{background:#a97458;border:none;color:white;padding:.6em;border-radius:3px;cursor:pointer}
+#btnAbrirCarrito{position:fixed;right:0;top:1em;background:#6f4e37;color:white;border:none;padding:.7em 1em;cursor:pointer;border-radius:6px 0 0 6px;font-weight:bold;z-index:101}
+form#pagoForm,#login{background:white;padding:1em;border-radius:6px;max-width:400px;margin:0 auto 2em auto;box-shadow:0 0 5px rgba(0,0,0,.1)}
+form#pagoForm label,#login label{display:block;margin:.6em 0 .2em;font-weight:bold}
+form#pagoForm input,form#pagoForm select,#login input{width:100%;padding:.4em;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}
+form#pagoForm button,#login button{background:#6f4e37;color:white;border:none;margin-top:1em;padding:.7em;width:100%;cursor:pointer;border-radius:4px}
+</style>
+</head>
+<body>
+<header><h1>Cafetería Online</h1></header>
+<button id="btnAbrirCarrito">Carrito 🛒 <span id="contadorCarrito">0</span></button>
+<nav>
+<button class="active" data-cat="cafes">Cafés</button>
+<button data-cat="extras">Extras para café</button>
+<button data-cat="bebidas">Bebidas</button>
+<button data-cat="desayunos">Desayunos</button>
+<button data-cat="postres">Postres</button>
+</nav>
+<main>
+
+<!-- CAFES -->
+<section id="cafes" class="categoria">
+<h2>Cafés</h2><div class="productos">
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Espresso</h3><p>Intenso café espresso de tueste oscuro.</p><div class="precio">$30.00</div><button data-nombre="Café Espresso" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Americano</h3><p>Suave café filtrado con agua caliente.</p><div class="precio">$25.00</div><button data-nombre="Café Americano" data-precio="25">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Latte</h3><p>Café con leche y espuma cremosa.</p><div class="precio">$35.00</div><button data-nombre="Café Latte" data-precio="35">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Capuchino</h3><p>Espresso con leche espumada y cacao.</p><div class="precio">$33.00</div><button data-nombre="Café Capuchino" data-precio="33">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1578314676705-d6d5b39a1d5a?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Mocha</h3><p>Café con chocolate y leche cremosa.</p><div class="precio">$40.00</div><button data-nombre="Café Mocha" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Flat White</h3><p>Espresso con leche al vapor, suave.</p><div class="precio">$36.00</div><button data-nombre="Café Flat White" data-precio="36">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Macchiato</h3><p>Espresso con un toque de espuma de leche.</p><div class="precio">$32.00</div><button data-nombre="Café Macchiato" data-precio="32">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Irlandés</h3><p>Café con whisky y crema.</p><div class="precio">$48.00</div><button data-nombre="Café Irlandés" data-precio="48">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧋<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Frappé</h3><p>Bebida fría de café con hielo.</p><div class="precio">$38.00</div><button data-nombre="Café Frappé" data-precio="38">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Descafeinado</h3><p>Para disfrutar sin cafeína.</p><div class="precio">$28.00</div><button data-nombre="Café Descafeinado" data-precio="28">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Turco</h3><p>Café molido muy fino, tradicional.</p><div class="precio">$34.00</div><button data-nombre="Café Turco" data-precio="34">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥛<img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café con Leche</h3><p>Café con leche caliente y cremoso.</p><div class="precio">$30.00</div><button data-nombre="Café con Leche" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1509785307050-bb9c1e3f0e6e?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Vienés</h3><p>Café con crema batida por encima.</p><div class="precio">$37.00</div><button data-nombre="Café Vienés" data-precio="37">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Espresso Doble</h3><p>Doble espresso para más energía.</p><div class="precio">$40.00</div><button data-nombre="Café Espresso Doble" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café con Especias</h3><p>Café con mezcla especial de especias.</p><div class="precio">$35.00</div><button data-nombre="Café con Especias" data-precio="35">Agregar al carrito</button></div>
+</div></section>
+
+<!-- EXTRAS - CORREGIDOS AZUCAR, AZUCAR MORENA, CANELA, MIEL, LECHE DE COCO, JARABE DE MENTA -->
+<section id="extras" class="categoria" style="display:none;">
+<h2>Extras para café</h2><div class="productos">
+<div class="producto"><div class="foto">🥛<img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Leche Extra</h3><p>Porción adicional de leche.</p><div class="precio">$8.00</div><button data-nombre="Leche Extra" data-precio="8">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍦<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Crema Batida</h3><p>Cucharada de crema dulce para café.</p><div class="precio">$12.00</div><button data-nombre="Crema Batida" data-precio="12">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🌸<img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Jarabe de Vainilla</h3><p>Endulzante con sabor a vainilla.</p><div class="precio">$10.00</div><button data-nombre="Jarabe de Vainilla" data-precio="10">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍯<img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Jarabe de Caramelo</h3><p>Sabor dulce y cremoso a caramelo.</p><div class="precio">$10.00</div><button data-nombre="Jarabe de Caramelo" data-precio="10">Agregar al carrito</button></div>
+<!-- AZUCAR CORREGIDA -->
+<div class="producto"><div class="foto">🧂<img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Azúcar blanca"></div><h3>Azúcar</h3><p>Porción extra de azúcar blanca en cubos.</p><div class="precio">$5.00</div><button data-nombre="Azúcar" data-precio="5">Agregar al carrito</button></div>
+<!-- AZUCAR MORENA CORREGIDA -->
+<div class="producto"><div class="foto">🟤<img src="https://images.unsplash.com/photo-1622484211143-732b5e5a6c7b?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Azúcar Morena"></div><h3>Azúcar Morena</h3><p>Azúcar morena para endulzar.</p><div class="precio">$6.00</div><button data-nombre="Azúcar Morena" data-precio="6">Agregar al carrito</button></div>
+<!-- CANELA CORREGIDA -->
+<div class="producto"><div class="foto">🪵<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Canela"></div><h3>Canela</h3><p>Polvo de canela para espolvorear.</p><div class="precio">$7.00</div><button data-nombre="Canela" data-precio="7">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍫<img src="https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Chocolate</h3><p>Extra de chocolate rallado.</p><div class="precio">$9.00</div><button data-nombre="Chocolate" data-precio="9">Agregar al carrito</button></div>
+<!-- MIEL CORREGIDA -->
+<div class="producto"><div class="foto">🍯<img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Miel"></div><h3>Miel</h3><p>Endulzante natural para tu café.</p><div class="precio">$10.00</div><button data-nombre="Miel" data-precio="10">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥛<img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Leche de Almendra</h3><p>Leche vegetal para alérgicos.</p><div class="precio">$12.00</div><button data-nombre="Leche de Almendra" data-precio="12">Agregar al carrito</button></div>
+<!-- LECHE DE COCO CORREGIDA -->
+<div class="producto"><div class="foto">🥥<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Leche de Coco"></div><h3>Leche de Coco</h3><p>Sabor tropical para tu café.</p><div class="precio">$13.00</div><button data-nombre="Leche de Coco" data-precio="13">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🌰<img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Extracto de Avellana</h3><p>Agrega un toque de sabor a avellana.</p><div class="precio">$14.00</div><button data-nombre="Extracto de Avellana" data-precio="14">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☁️<img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Espuma Extra</h3><p>Porción adicional de espuma de leche.</p><div class="precio">$10.00</div><button data-nombre="Espuma Extra" data-precio="10">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🌸<img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Vainilla Natural</h3><p>Vainas de vainilla natural.</p><div class="precio">$15.00</div><button data-nombre="Vainilla Natural" data-precio="15">Agregar al carrito</button></div>
+<!-- JARABE DE MENTA CORREGIDO -->
+<div class="producto"><div class="foto">🌿<img src="https://images.unsplash.com/photo-1628556270448-4e337c5d1b6b?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Jarabe de Menta"></div><h3>Jarabe de Menta</h3><p>Refrescante y aromático.</p><div class="precio">$11.00</div><button data-nombre="Jarabe de Menta" data-precio="11">Agregar al carrito</button></div>
+</div></section>
+
+<!-- BEBIDAS -->
+<section id="bebidas" class="categoria" style="display:none;">
+<h2>Bebidas</h2><div class="productos">
+<div class="producto"><div class="foto">🍵<img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Té Verde</h3><p>Bebida caliente antioxidante.</p><div class="precio">$25.00</div><button data-nombre="Té Verde" data-precio="25">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍋<img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Limonada</h3><p>Refrescante bebida cítrica.</p><div class="precio">$20.00</div><button data-nombre="Limonada" data-precio="20">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍫<img src="https://images.unsplash.com/photo-1517578239113-b03992dcdd25?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Chocolate Caliente</h3><p>Bebida dulce y cremosa.</p><div class="precio">$30.00</div><button data-nombre="Chocolate Caliente" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍊<img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Jugo de Naranja</h3><p>Jugo fresco y natural.</p><div class="precio">$22.00</div><button data-nombre="Jugo de Naranja" data-precio="22">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">💧<img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Agua Mineral</h3><p>Bebida natural y ligera.</p><div class="precio">$15.00</div><button data-nombre="Agua Mineral" data-precio="15">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍵<img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Té de Manzanilla</h3><p>Bebida relajante.</p><div class="precio">$25.00</div><button data-nombre="Té de Manzanilla" data-precio="25">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧋<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Helado</h3><p>Bebida fría de café.</p><div class="precio">$35.00</div><button data-nombre="Café Helado" data-precio="35">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍓<img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Batido de Frutas</h3><p>Mezcla de frutas naturales.</p><div class="precio">$40.00</div><button data-nombre="Batido de Frutas" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍵<img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Té Negro</h3><p>Bebida energizante.</p><div class="precio">$24.00</div><button data-nombre="Té Negro" data-precio="24">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍎<img src="https://images.unsplash.com/photo-1560508180-03f285f67ded?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Jugo de Manzana</h3><p>Dulce y natural.</p><div class="precio">$22.00</div><button data-nombre="Jugo de Manzana" data-precio="22">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🌿<img src="https://images.unsplash.com/photo-1628556270448-4e337c5d1b6b?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Té de Hierbabuena</h3><p>Bebida refrescante.</p><div class="precio">$23.00</div><button data-nombre="Té de Hierbabuena" data-precio="23">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🌺<img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Agua de Jamaica</h3><p>Bebida tradicional y fresca.</p><div class="precio">$18.00</div><button data-nombre="Agua de Jamaica" data-precio="18">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥛<img src="https://images.unsplash.com/photo-1541544181051-e46607bc22a8?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Agua de Horchata</h3><p>Bebida dulce de arroz.</p><div class="precio">$20.00</div><button data-nombre="Agua de Horchata" data-precio="20">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">☕<img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Café Vienés Frío</h3><p>Frío con crema batida.</p><div class="precio">$38.00</div><button data-nombre="Café Vienés Frío" data-precio="38">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧊<img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Té Frío</h3><p>Bebida refrescante y natural.</p><div class="precio">$25.00</div><button data-nombre="Té Frío" data-precio="25">Agregar al carrito</button></div>
+</div></section>
+
+<!-- DESAYUNOS - CORREGIDOS AVENA Y TOSTADAS -->
+<section id="desayunos" class="categoria" style="display:none;">
+<h2>Desayunos</h2><div class="productos">
+<div class="producto"><div class="foto">🌮<img src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Chilaquiles</h3><p>Corn tortillas con salsa y queso.</p><div class="precio">$55.00</div><button data-nombre="Chilaquiles" data-precio="55">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍞<img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Molletes</h3><p>Pan con frijoles y queso gratinado.</p><div class="precio">$50.00</div><button data-nombre="Molletes" data-precio="50">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍳<img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Huevos Rancheros</h3><p>Huevos con salsa y tortillas.</p><div class="precio">$60.00</div><button data-nombre="Huevos Rancheros" data-precio="60">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧇<img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Hot Cakes / Waffles</h3><p>Waffles con miel y mantequilla.</p><div class="precio">$45.00</div><button data-nombre="Hot Cakes / Waffles" data-precio="45">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍞<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Pan dulce</h3><p>Dulces tradicionales mexicanos.</p><div class="precio">$30.00</div><button data-nombre="Pan dulce" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍳<img src="https://images.unsplash.com/photo-1510693206972-df098062cb71?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Omelette</h3><p>Huevos revueltos con vegetales.</p><div class="precio">$55.00</div><button data-nombre="Omelette" data-precio="55">Agregar al carrito</button></div>
+<!-- TOSTADAS CORREGIDA -->
+<div class="producto"><div class="foto">🌮<img src="https://images.unsplash.com/photo-1613514213-184d8b1e3d3a?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Tostadas"></div><h3>Tostadas</h3><p>Tostadas con frijoles y carne.</p><div class="precio">$52.00</div><button data-nombre="Tostadas" data-precio="52">Agregar al carrito</button></div>
+<!-- AVENA CON FRUTAS CORREGIDA -->
+<div class="producto"><div class="foto">🥣<img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt="Avena con Frutas"></div><h3>Avena con Frutas</h3><p>Avena con fresas y plátano, saludable.</p><div class="precio">$40.00</div><button data-nombre="Avena con Frutas" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥯<img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Bagel con Queso</h3><p>Delicioso y energizante.</p><div class="precio">$50.00</div><button data-nombre="Bagel con Queso" data-precio="50">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍎<img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Fruta fresca</h3><p>Porción de fruta de temporada.</p><div class="precio">$35.00</div><button data-nombre="Fruta fresca" data-precio="35">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥪<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Sándwich</h3><p>Relleno variado y sabroso.</p><div class="precio">$48.00</div><button data-nombre="Sándwich" data-precio="48">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍳<img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Chorizo con huevos</h3><p>Clásico desayuno mexicano.</p><div class="precio">$58.00</div><button data-nombre="Chorizo con huevos" data-precio="58">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🫔<img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Tamal</h3><p>Tradicional y delicioso.</p><div class="precio">$40.00</div><button data-nombre="Tamal" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧃<img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Jugos Naturales</h3><p>Variedad de jugos frescos.</p><div class="precio">$30.00</div><button data-nombre="Jugos Naturales" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍞<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Pan tostado</h3><p>Perfecto con mermelada.</p><div class="precio">$28.00</div><button data-nombre="Pan tostado" data-precio="28">Agregar al carrito</button></div>
+</div></section>
+
+<!-- POSTRES -->
+<section id="postres" class="categoria" style="display:none;">
+<h2>Postres</h2><div class="productos">
+<div class="producto"><div class="foto">🍰<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Pastel de Chocolate</h3><p>Delicioso pastel con cobertura.</p><div class="precio">$70.00</div><button data-nombre="Pastel de Chocolate" data-precio="70">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍰<img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Cheesecake</h3><p>Suave y cremoso.</p><div class="precio">$75.00</div><button data-nombre="Cheesecake" data-precio="75">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍫<img src="https://images.unsplash.com/photo-1607920591413-4a8a498a58c6?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Brownie</h3><p>Con nueces y chocolate.</p><div class="precio">$55.00</div><button data-nombre="Brownie" data-precio="55">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍮<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Gelatina</h3><p>Fresca y ligera.</p><div class="precio">$40.00</div><button data-nombre="Gelatina" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍮<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Flan</h3><p>Clásico postre cremoso.</p><div class="precio">$50.00</div><button data-nombre="Flan" data-precio="50">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍋<img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Pay de Limón</h3><p>Refrescante y ácido.</p><div class="precio">$65.00</div><button data-nombre="Pay de Limón" data-precio="65">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍪<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Galletas</h3><p>Caseras y deliciosas.</p><div class="precio">$30.00</div><button data-nombre="Galletas" data-precio="30">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍦<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Helado</h3><p>Sabores variados.</p><div class="precio">$45.00</div><button data-nombre="Helado" data-precio="45">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍫<img src="https://images.unsplash.com/photo-1542124948-dc391252a940?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Mousse de Chocolate</h3><p>Suave y espumoso.</p><div class="precio">$55.00</div><button data-nombre="Mousse de Chocolate" data-precio="55">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍓<img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Tarta de Frutas</h3><p>Fresca y colorida.</p><div class="precio">$60.00</div><button data-nombre="Tarta de Frutas" data-precio="60">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🥞<img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Crepas</h3><p>Crepas dobladas con rellenos variados.</p><div class="precio">$50.00</div><button data-nombre="Crepas" data-precio="50">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍩<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Donas</h3><p>Dulces glaseadas.</p><div class="precio">$35.00</div><button data-nombre="Donas" data-precio="35">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🧁<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Cupcakes</h3><p>Con betún y decoraciones.</p><div class="precio">$40.00</div><button data-nombre="Cupcakes" data-precio="40">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍰<img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Tiramisú</h3><p>Postre italiano cremoso.</p><div class="precio">$70.00</div><button data-nombre="Tiramisú" data-precio="70">Agregar al carrito</button></div>
+<div class="producto"><div class="foto">🍮<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&auto=format&fit=crop&q=60" onerror="this.remove()" alt=""></div><h3>Pudín</h3><p>Dulce tradicional.</p><div class="precio">$50.00</div><button data-nombre="Pudín" data-precio="50">Agregar al carrito</button></div>
+</div></section>
+
+<section id="seccionPago">
+<form id="pagoForm">
+<h3>Forma de Pago y Dirección</h3>
+<label for="nombreCliente">Nombre Completo:</label>
+<input type="text" id="nombreCliente" required>
+<label for="direccion">Dirección de Entrega:</label>
+<input type="text" id="direccion" required>
+<label for="metodoPago">Método de Pago:</label>
+<select id="metodoPago" required><option value="">Seleccione</option><option value="tarjeta">Tarjeta de Crédito/Débito</option><option value="recibir">Pagar al Recibir</option></select>
+<div id="datosTarjeta" style="display:none;margin-top:1em">
+<label for="numTarjeta">Número de Tarjeta:</label><input type="text" id="numTarjeta" pattern="\d{13,16}">
+<label for="fechaExp">Fecha de Expiración:</label><input type="month" id="fechaExp">
+<label for="cvv">CVV:</label><input type="text" id="cvv" pattern="\d{3,4}">
+</div>
+<button type="submit">Confirmar Pedido</button>
+</form>
+</section>
+<section id="login">
+<h3>Iniciar Sesión</h3>
+<form id="loginForm">
+<label for="email">Correo Electrónico:</label><input type="email" id="email" required>
+<label for="password">Contraseña:</label><input type="password" id="password" required>
+<button type="submit">Entrar</button>
+</form>
+</section>
+</main>
+<div id="carrito"><h3>Carrito de Compras</h3><ul id="listaCarrito"></ul><div class="total">Total: $0.00</div><button id="cerrarCarrito">Cerrar</button></div>
+<script>
+const botonesCategorias=document.querySelectorAll('nav button[data-cat]');
+const categorias=document.querySelectorAll('.categoria');
+botonesCategorias.forEach(btn=>{btn.addEventListener('click',()=>{botonesCategorias.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.cat;categorias.forEach(sec=>{sec.style.display=sec.id===cat?'block':'none';});});});
+const carrito=[];const listaCarrito=document.getElementById('listaCarrito');const totalCarrito=document.querySelector('#carrito .total');const contadorCarrito=document.getElementById('contadorCarrito');const btnAbrirCarrito=document.getElementById('btnAbrirCarrito');const carritoContainer=document.getElementById('carrito');const btnCerrarCarrito=document.getElementById('cerrarCarrito');
+function actualizarCarrito(){listaCarrito.innerHTML='';let total=0;let cantidadTotal=0;carrito.forEach((item,index)=>{total+=item.precio*item.cantidad;cantidadTotal+=item.cantidad;const li=document.createElement('li');li.textContent=item.nombre+' x'+item.cantidad+' - $'+(item.precio*item.cantidad).toFixed(2);const b=document.createElement('button');b.textContent='X';b.addEventListener('click',()=>{carrito.splice(index,1);actualizarCarrito();});li.appendChild(b);listaCarrito.appendChild(li);});totalCarrito.textContent='Total: $'+total.toFixed(2);contadorCarrito.textContent=cantidadTotal;}
+document.querySelectorAll('.producto button').forEach(btn=>{btn.addEventListener('click',()=>{const nombre=btn.dataset.nombre;const precio=parseFloat(btn.dataset.precio);const ex=carrito.find(p=>p.nombre===nombre);if(ex)ex.cantidad++;else carrito.push({nombre,precio,cantidad:1});actualizarCarrito();carritoContainer.classList.add('active');});});
+btnAbrirCarrito.addEventListener('click',()=>carritoContainer.classList.toggle('active'));btnCerrarCarrito.addEventListener('click',()=>carritoContainer.classList.remove('active'));
+const metodoPago=document.getElementById('metodoPago');const datosTarjeta=document.getElementById('datosTarjeta');
+metodoPago.addEventListener('change',()=>{const es=metodoPago.value==='tarjeta';datosTarjeta.style.display=es?'block':'none';document.getElementById('numTarjeta').required=es;document.getElementById('fechaExp').required=es;document.getElementById('cvv').required=es;});
+document.getElementById('pagoForm').addEventListener('submit',(e)=>{e.preventDefault();if(carrito.length===0){alert('El carrito está vacío.');return;}alert('Pedido confirmado. ¡Gracias por comprar con nosotros!');carrito.length=0;actualizarCarrito();e.target.reset();datosTarjeta.style.display='none';});
+document.getElementById('loginForm').addEventListener('submit',(e)=>{e.preventDefault();alert('Usuario '+e.target.email.value+' inició sesión (simulado).');e.target.reset();});
+</script>
+</body>
+</html>
